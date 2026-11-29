@@ -1,0 +1,22 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencias y herramientas locales
+node_modules/
+qa-tools/
+qa-shots/
+.qa/
+.smoke/
+*.log
+
+# Entorno
+.env
+.env.*

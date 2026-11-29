@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05060f">
+  <meta name="description" content="Un viaje interactivo por el sistema solar: planetas, lunas, distancias, datos curiosos y un simulador orbital en vivo.">
+  <title>Cosmos · Un viaje por el sistema solar</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffb347'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%239b8cff' stroke-width='2'/%3E%3Ccircle cx='54' cy='18' r='4' fill='%236ea8ff'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Cosmos, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <defs>
+              <radialGradient id="logoGrad" cx="35%" cy="30%" r="80%">
+                <stop stop-color="#ffe6a8"/>
+                <stop offset=".55" stop-color="#ffb347"/>
+                <stop offset="1" stop-color="#ff7a45"/>
+              </radialGradient>
+            </defs>
+            <circle cx="20" cy="20" r="6.2" fill="url(#logoGrad)"/>
+            <ellipse cx="20" cy="20" rx="16" ry="7.4" stroke="currentColor" stroke-width="1.1" opacity=".55" transform="rotate(-26 20 20)"/>
+            <circle cx="33.5" cy="12.6" r="2" fill="#6ea8ff"/>
+          </svg>
+        </span>
+        <span class="brand-word">COSMOS<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Navegación principal">
+        <a href="#sistema">Sistema</a>
+        <a href="#planetas">Planetas</a>
+        <a href="#escala">Escala</a>
+        <a href="#exploracion">Exploración</a>
+        <a href="#quiz">Quiz</a>
+        <a class="nav-cta" href="#planetas">Iniciar viaje</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-aurora" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse-dot"></span> Una guía interactiva del vecindario cósmico</p>
+          <h1 class="reveal" style="--d:.06s">Un viaje por el<br><span class="grad">sistema solar</span>.</h1>
+          <p class="lead reveal" style="--d:.14s">
+            Ocho mundos, cientos de lunas y una estrella que lo sostiene todo.
+            Explora sus secretos, compara sus tamaños y observa sus órbitas en movimiento.
+          </p>
+          <div class="hero-actions reveal" style="--d:.22s">
+            <a class="btn btn-primary" href="#planetas">
+              Explorar los planetas
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#sistema">
+              <span class="btn-live" aria-hidden="true"></span>
+              Abrir el simulador
+            </a>
+          </div>
+
+          <dl class="hero-stats reveal" style="--d:.3s">
+            <div class="stat">
+              <dt>planetas</dt>
+              <dd><span data-count="8">8</span></dd>
+            </div>
+            <div class="stat">
+              <dt>lunas conocidas</dt>
+              <dd><span data-count="416" data-suffix="+">416+</span></dd>
+            </div>
+            <div class="stat">
+              <dt>años de historia</dt>
+              <dd><span data-count="4600" data-suffix=" M">4.600 M</span></dd>
+            </div>
+            <div class="stat">
+              <dt>de la masa total</dt>
+              <dd><span data-count="99.86" data-decimals="2" data-suffix=" %">99,86 %</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:.18s" aria-hidden="true">
+          <div class="hero-system">
+            <div class="hero-sun"></div>
+            <div class="hero-orbit" style="--d:44%;--t:17s;--delay:-4s"><span class="hp hp-earth"></span></div>
+            <div class="hero-orbit" style="--d:61%;--t:27s;--delay:-13s"><span class="hp hp-mars"></span></div>
+            <div class="hero-orbit" style="--d:80%;--t:39s;--delay:-24s"><span class="hp hp-jupiter"></span></div>
+            <div class="hero-orbit" style="--d:97%;--t:58s;--delay:-41s"><span class="hp hp-saturn"><i></i></span></div>
+          </div>
+
+          <div class="hero-badge badge-a">
+            <span class="badge-kicker">Masa del sistema</span>
+            <strong>99,86 %</strong>
+            <span class="badge-note">está en el Sol</span>
+          </div>
+          <div class="hero-badge badge-b">
+            <span class="badge-icon">☉</span>
+            <div><strong>4.600 M</strong><span>años de historia</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#sistema">
+        <span class="scroll-line" aria-hidden="true"></span>
+        Desliza para explorar
+      </a>
+    </section>
+
+    <!-- ================= SIMULADOR ================= -->
+    <section class="section" id="sistema">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Simulador orbital</p>
+          <h2>Nuestro vecindario,<br><span class="soft">en movimiento</span>.</h2>
+          <p class="section-sub">
+            Pasa el cursor sobre los planetas y haz clic para descubrirlos. Ajusta la velocidad
+            y observa cómo cada mundo recorre su órbita a su propio ritmo.
+          </p>
+        </div>
+
+        <div class="orrery-shell reveal" style="--d:.08s">
+          <div class="orrery-stage">
+            <canvas id="orrery" tabindex="0" role="img" aria-describedby="orreryHint" aria-label="Simulador del sistema solar. Ocho planetas orbitando el Sol. Usa las flechas para recorrer los planetas y Enter para abrir su ficha. El panel permite ajustar la velocidad, pausar y mostrar las órbitas.">
+              Tu navegador no admite canvas: no es posible mostrar el simulador.
+            </canvas>
+            <p class="orrery-hint" id="orreryHint">Haz clic o toca un planeta para abrir su ficha</p>
+          </div>
+
+          <aside class="orrery-panel" aria-label="Controles del simulador">
+            <div class="panel-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Simulación orbital</span>
+              <span class="panel-status" id="panelStatus">En vivo</span>
+            </div>
+
+            <div class="focus-card" id="focusCard" aria-live="polite">
+              <div class="focus-main">
+                <span class="focus-orb" id="focusOrb" aria-hidden="true"></span>
+                <div class="focus-copy">
+                  <span class="focus-name" id="focusName">Explora los planetas</span>
+                  <span class="focus-type" id="focusType">Toca o señala un planeta</span>
+                </div>
+              </div>
+              <div class="focus-stats" id="focusStats">
+                <div><span>Distancia</span><strong>—</strong></div>
+                <div><span>Año orbital</span><strong>—</strong></div>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-label">
+                <label for="speed">Velocidad orbital</label>
+                <output id="speedOut" for="speed">1,0×</output>
+              </div>
+              <input type="range" id="speed" min="0.2" max="5" step="0.1" value="1" aria-label="Velocidad de las órbitas">
+              <div class="range-marks" aria-hidden="true"><span>Lenta</span><span>Rápida</span></div>
+            </div>
+
+            <div class="btn-row">
+              <button class="icon-btn" id="pauseBtn" type="button" aria-pressed="false">
+                <svg class="icon icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg class="icon icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></svg>
+                <span class="btn-text">Pausar</span>
+              </button>
+              <button class="icon-btn" id="resetBtn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.4 7.4M4 4v6h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Reiniciar
+              </button>
+            </div>
+
+            <div class="switch-stack">
+              <label class="switch">
+                <input type="checkbox" id="toggleOrbits" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Mostrar órbitas</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" id="toggleLabels" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Mostrar nombres</span>
+              </label>
+            </div>
+
+            <p class="panel-note">
+              Tamaños y distancias están comprimidos para que todo quepa en pantalla.
+              La velocidad relativa está adaptada para que los planetas exteriores no parezcan inmóviles.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLANETAS ================= -->
+    <section class="section" id="planetas">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Fichas planetarias</p>
+            <h2>Ocho mundos,<br><span class="soft">ocho personalidades</span>.</h2>
+          </div>
+          <p class="section-sub">
+            Rocosos y ardientes, gigantes de gas, mundos helados que ruedan de lado.
+            Filtra, compara y abre cada ficha para conocer sus datos esenciales.
+          </p>
+        </div>
+
+        <div class="filters-row reveal" style="--d:.06s">
+          <div class="filters" role="group" aria-label="Filtrar planetas por tipo">
+            <button class="chip is-active" type="button" data-filter="todos">Todos <span>8</span></button>
+            <button class="chip" type="button" data-filter="rocoso">Rocosos <span>4</span></button>
+            <button class="chip" type="button" data-filter="gaseoso">Gigantes gaseosos <span>2</span></button>
+            <button class="chip" type="button" data-filter="helado">Gigantes helados <span>2</span></button>
+          </div>
+          <p class="filter-count" id="filterCount" aria-live="polite">8 mundos en pantalla</p>
+        </div>
+
+        <div class="planet-grid" id="planetGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= ESCALA ================= -->
+    <section class="section" id="escala">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Perspectiva cósmica</p>
+          <h2>La escala es más extraña<br><span class="soft">de lo que imaginas</span>.</h2>
+          <p class="section-sub">
+            Júpiter podría contener 1.300 Tierras. El Sol y Neptuno están separados por
+            más de 4.400 millones de kilómetros. Cambia entre tamaños y distancias para hacerte una idea.
+          </p>
+        </div>
+
+        <div class="scale-card reveal" style="--d:.08s">
+          <div class="scale-toolbar">
+            <div class="tabs" role="tablist" aria-label="Tipo de comparación">
+              <button class="tab is-active" id="tabSize" type="button" role="tab" aria-selected="true" aria-controls="scaleSize" data-scale="size">Tamaños</button>
+              <button class="tab" id="tabDistance" type="button" role="tab" aria-selected="false" aria-controls="scaleDistance" data-scale="distance">Distancias</button>
+            </div>
+            <p class="scale-legend" id="scaleLegend">Comparación de diámetros reales</p>
+          </div>
+
+          <div class="scale-view" id="scaleSize" role="tabpanel" aria-labelledby="tabSize">
+            <div class="lineup-scroll">
+              <div class="lineup" id="lineup" aria-label="Comparación de tamaños de los planetas"></div>
+            </div>
+            <p class="scale-scroll-hint" aria-hidden="true">Desliza para comparar →</p>
+            <p class="scale-note" id="sizeNote">
+              Los tamaños son relativos entre sí, pero están comprimidos para que Mercurio no
+              desaparezca. Júpiter mide 139.820 km de diámetro; Mercurio, 4.879 km.
+            </p>
+          </div>
+
+          <div class="scale-view" id="scaleDistance" role="tabpanel" aria-labelledby="tabDistance" hidden>
+            <div class="distance-scroll">
+              <div class="distance-map" id="distanceMap" aria-label="Distancias de los planetas al Sol en escala logarítmica"></div>
+            </div>
+            <p class="scale-scroll-hint" aria-hidden="true">Desliza para comparar →</p>
+            <p class="scale-note" id="distanceNote">
+              Escala logarítmica: la distancia visual no es proporcional, pero conserva el orden.
+              Mercurio está a 0,39 UA del Sol; Neptuno, a 30,07 UA.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPLORACIÓN ================= -->
+    <section class="section" id="exploracion">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Exploración espacial</p>
+          <h2>Misiones que nos<br><span class="soft">abrieron los ojos</span>.</h2>
+          <p class="section-sub">
+            Durante medio siglo hemos enviado mensajeros robóticos a casi todos los rincones
+            del sistema solar. Estas son algunas de las misiones que cambiaron nuestra mirada.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="mission-card reveal" style="--d:0s">
+            <div class="mission-top"><span class="mission-year">1977</span><span class="mission-dot" aria-hidden="true"></span></div>
+            <p class="mission-kicker">Sondas gemelas</p>
+            <h3>Voyager 1 y 2</h3>
+            <p>La gran gira por los gigantes. Voyager 1 cruzó la heliopausa en 2012 y hoy es el objeto humano más lejano.</p>
+          </article>
+          <article class="mission-card reveal" style="--d:.06s">
+            <div class="mission-top"><span class="mission-year">1997</span><span class="mission-dot" aria-hidden="true"></span></div>
+            <p class="mission-kicker">Saturno y Titán</p>
+            <h3>Cassini-Huygens</h3>
+            <p>Trece años orbitando Saturno. La sonda Huygens aterrizó en Titán en 2005 y reveló un mundo de ríos de metano.</p>
+          </article>
+          <article class="mission-card reveal" style="--d:.12s">
+            <div class="mission-top"><span class="mission-year">2006</span><span class="mission-dot" aria-hidden="true"></span></div>
+            <p class="mission-kicker">Más allá de Neptuno</p>
+            <h3>New Horizons</h3>
+            <p>En 2015 sobrevoló Plutón y descubrió montañas de hielo y una atmósfera azul. En 2019 visitó Arrokoth.</p>
+          </article>
+          <article class="mission-card reveal" style="--d:.18s">
+            <div class="mission-top"><span class="mission-year">2021</span><span class="mission-dot" aria-hidden="true"></span></div>
+            <p class="mission-kicker">Marte, paso a paso</p>
+            <h3>Perseverance</h3>
+            <p>Recoge muestras en el cráter Jezero y desplegó a Ingenuity, el primer helicóptero que voló en otro planeta.</p>
+          </article>
+          <article class="mission-card reveal" style="--d:.24s">
+            <div class="mission-top"><span class="mission-year">2024</span><span class="mission-dot" aria-hidden="true"></span></div>
+            <p class="mission-kicker">Océanos ocultos</p>
+            <h3>Europa Clipper</h3>
+            <p>Viaja hacia Europa, la luna helada de Júpiter, para estudiar el océano que se esconde bajo su corteza.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Pon a prueba tu brújula</p>
+          <h2>¿Cuánto sabes del<br><span class="soft">sistema solar</span>?</h2>
+          <p class="section-sub">
+            Cinco preguntas, cuatro opciones y cero gravedad. Sin prisa:
+            cada respuesta viene con su explicación.
+          </p>
+        </div>
+
+        <div class="quiz-card reveal" style="--d:.08s">
+          <div class="quiz-top">
+            <span class="quiz-counter" id="quizCounter">Pregunta 1 de 5</span>
+            <span class="quiz-score" id="quizScore">0 aciertos</span>
+          </div>
+          <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
+          <div class="quiz-body" id="quizBody"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio" aria-label="Cosmos, volver al inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="6.2" fill="#ffb347"/>
+              <ellipse cx="20" cy="20" rx="16" ry="7.4" stroke="currentColor" stroke-width="1.1" opacity=".55" transform="rotate(-26 20 20)"/>
+              <circle cx="33.5" cy="12.6" r="2" fill="#6ea8ff"/>
+            </svg>
+          </span>
+          <span class="brand-word">COSMOS<span class="brand-dot">.</span></span>
+        </a>
+        <p>Un pequeño mapa de nuestro rincón del universo. Hecho con curiosidad, datos y unas cuantas órbitas.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explorar</h3>
+        <a href="#sistema">Simulador orbital</a>
+        <a href="#planetas">Los ocho planetas</a>
+        <a href="#escala">Tamaños y distancias</a>
+        <a href="#exploracion">Misiones espaciales</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Sobre los datos</h3>
+        <p>Cifras aproximadas de divulgación, basadas en datos de la NASA y la ESA. Los conteos de lunas se actualizan a medida que se confirman nuevos satélites.</p>
+        <a class="footer-link" href="#quiz">Pon a prueba lo aprendido →</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Cosmos · Hecho con curiosidad.</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL DE PLANETA ================= -->
+  <div class="modal" id="planetModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar ficha del planeta">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="modal-visual">
+        <div class="modal-orbit-deco" aria-hidden="true"></div>
+        <div class="modal-planet" id="modalPlanet" aria-hidden="true"></div>
+        <div class="modal-visual-caption">
+          <span class="modal-type" id="modalType">Planeta rocoso</span>
+          <span class="modal-distance" id="modalDistance">57,9 M km del Sol</span>
+        </div>
+      </div>
+
+      <div class="modal-content" id="modalContent">
+        <p class="modal-kicker" id="modalKicker">01 / 08 · Sistema solar</p>
+        <h2 id="modalTitle">Mercurio</h2>
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <dl class="stat-grid" id="modalStats"></dl>
+
+        <div class="fact-box">
+          <span class="fact-label">¿Sabías que…?</span>
+          <p id="modalFact"></p>
+        </div>
+
+        <div class="moons" id="modalMoons"></div>
+
+        <div class="modal-nav">
+          <button class="modal-arrow" id="prevPlanet" type="button" aria-label="Planeta anterior">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Anterior
+          </button>
+          <span class="modal-index" id="modalIndex">1 / 8</span>
+          <button class="modal-arrow" id="nextPlanet" type="button" aria-label="Planeta siguiente">
+            Siguiente
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">Activa JavaScript para disfrutar del simulador orbital, las fichas interactivas y el quiz.</div>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/orrery.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
