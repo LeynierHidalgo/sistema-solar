@@ -620,6 +620,18 @@ main,
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
+.hp-mercury {
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle at 35% 30%, #d8cbbd, #9a8d7e 55%, #554b42 100%);
+  box-shadow: 0 0 10px rgba(201, 184, 168, 0.7);
+}
+.hp-venus {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle at 34% 28%, #ffeac0, #e3b76d 55%, #8a5a2b 100%);
+  box-shadow: 0 0 14px rgba(244, 201, 130, 0.75);
+}
 .hp-earth {
   width: 12px;
   height: 12px;
@@ -655,6 +667,18 @@ main,
   border: 1.5px solid rgba(240, 220, 170, 0.75);
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(-22deg);
+}
+.hp-uranus {
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 34% 28%, #d8ffff, #8fd9dc 55%, #3a7a80 100%);
+  box-shadow: 0 0 16px rgba(165, 233, 236, 0.7);
+}
+.hp-neptune {
+  width: 11px;
+  height: 11px;
+  background: radial-gradient(circle at 34% 28%, #b9d4ff, #4d72d8 55%, #1d2f75 100%);
+  box-shadow: 0 0 16px rgba(109, 144, 255, 0.8);
 }
 
 .hero-badge {
@@ -3044,9 +3068,13 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px 
   .js .reveal { opacity: 1; transform: none; }
   .hero-system { animation: none; transform: rotate(-15deg); }
   .hero-orbit { animation: none; }
-  .hero-orbit:nth-of-type(2) { transform: translate(-50%, -50%) rotate(55deg); }
-  .hero-orbit:nth-of-type(3) { transform: translate(-50%, -50%) rotate(150deg); }
-  .hero-orbit:nth-of-type(4) { transform: translate(-50%, -50%) rotate(235deg); }
-  .hero-orbit:nth-of-type(5) { transform: translate(-50%, -50%) rotate(315deg); }
+  .hero-orbit:nth-of-type(2) { transform: translate(-50%, -50%) rotate(40deg); }
+  .hero-orbit:nth-of-type(3) { transform: translate(-50%, -50%) rotate(105deg); }
+  .hero-orbit:nth-of-type(4) { transform: translate(-50%, -50%) rotate(165deg); }
+  .hero-orbit:nth-of-type(5) { transform: translate(-50%, -50%) rotate(235deg); }
+  .hero-orbit:nth-of-type(6) { transform: translate(-50%, -50%) rotate(290deg); }
+  .hero-orbit:nth-of-type(7) { transform: translate(-50%, -50%) rotate(20deg); }
+  .hero-orbit:nth-of-type(8) { transform: translate(-50%, -50%) rotate(125deg); }
+  .hero-orbit:nth-of-type(9) { transform: translate(-50%, -50%) rotate(215deg); }
   .scroll-line::after { display: none; }
 }
