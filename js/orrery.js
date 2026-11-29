@@ -36,7 +36,6 @@ window.Orrery = (() => {
       this.angles = this.initialAngles.slice();
 
       this.positions = [];
-      this.labelRects = [];
       this.belt = [];
       this.hovered = null;
       this.keyboardIndex = -1;
@@ -176,13 +175,10 @@ window.Orrery = (() => {
       front.forEach((item) => this.drawPlanet(item.index, now, active));
 
       if (this.showLabels) {
-        this.labelRects = [];
-        const labelOrder = this.positions.map((_, index) => index);
-        if (active >= 0) {
-          labelOrder.splice(labelOrder.indexOf(active), 1);
-          labelOrder.unshift(active);
-        }
-        labelOrder.forEach((index) => this.drawLabel(index, active));
+        this.positions.forEach((_, index) => {
+          if (index !== active) this.drawLabel(index, active);
+        });
+        if (active >= 0) this.drawLabel(active, active);
       }
     }
 
@@ -403,75 +399,18 @@ window.Orrery = (() => {
 
       ctx.save();
       ctx.font = `500 ${this.labelFont}px "Inter", system-ui, sans-serif`;
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = isActive ? 'rgba(238, 241, 251, 0.95)' : 'rgba(206, 217, 243, 0.6)';
+      ctx.fillStyle = isActive ? 'rgba(238, 241, 251, 0.95)' : 'rgba(206, 217, 243, 0.62)';
       ctx.shadowColor = 'rgba(3, 5, 12, 0.95)';
       ctx.shadowBlur = 5;
 
-      const width = ctx.measureText(planet.name).width;
-      const height = this.labelFont + 5;
-      const sunRadius = this.sunRadius * 1.55;
-      const sunRect = {
-        left: this.cx - sunRadius,
-        right: this.cx + sunRadius,
-        top: this.cy - sunRadius,
-        bottom: this.cy + sunRadius
-      };
+      // Siempre debajo del planeta: una posición estable evita saltos visuales.
+      const halfWidth = ctx.measureText(planet.name).width / 2;
+      const x = clamp(position.x, halfWidth + 8, this.w - halfWidth - 8);
+      const y = position.y + position.radius + 16;
 
-      const offset = position.radius + 16;
-      const candidates = [
-        { x: position.x, y: position.y + offset, align: 'center' },
-        { x: position.x, y: position.y - offset, align: 'center' },
-        { x: position.x + position.radius + 12, y: position.y, align: 'left' },
-        { x: position.x - position.radius - 12, y: position.y, align: 'right' }
-      ].map((candidate) => {
-        let x = candidate.x;
-        if (candidate.align === 'center') {
-          x = clamp(x, width / 2 + 8, this.w - width / 2 - 8);
-        } else if (candidate.align === 'left') {
-          x = clamp(x, 8, this.w - width - 8);
-        } else {
-          x = clamp(x, 8, this.w - width - 8);
-        }
-        const left = candidate.align === 'center' ? x - width / 2
-          : candidate.align === 'left' ? x : x - width;
-        const rect = {
-          left,
-          right: left + width,
-          top: candidate.y - height / 2,
-          bottom: candidate.y + height / 2
-        };
-        return { ...candidate, rect };
-      }).filter(({ rect }) => (
-        rect.left >= 4 && rect.right <= this.w - 4 &&
-        rect.top >= 4 && rect.bottom <= this.h - 4
-      ));
-
-      const collides = (rect) => (
-        this.labelRects.some((other) => (
-          rect.left < other.right && rect.right > other.left &&
-          rect.top < other.bottom && rect.bottom > other.top
-        )) ||
-        (rect.left < sunRect.right && rect.right > sunRect.left &&
-          rect.top < sunRect.bottom && rect.bottom > sunRect.top)
-      );
-
-      let chosen = candidates.find(({ rect }) => !collides(rect));
-      if (!chosen) {
-        if (!isActive) {
-          ctx.restore();
-          return;
-        }
-        chosen = candidates[0];
-        if (!chosen) {
-          ctx.restore();
-          return;
-        }
-      }
-
-      this.labelRects.push(chosen.rect);
-      ctx.textAlign = chosen.align;
-      ctx.fillText(planet.name, chosen.x, chosen.y);
+      ctx.fillText(planet.name, x, y);
       ctx.restore();
     }
 
