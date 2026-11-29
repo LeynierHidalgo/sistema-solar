@@ -149,10 +149,10 @@
 
         <div class="orrery-shell reveal" style="--d:.08s">
           <div class="orrery-stage">
-            <canvas id="orrery" tabindex="0" role="img" aria-describedby="orreryHint" aria-label="Simulador del sistema solar. Ocho planetas orbitando el Sol. Usa las flechas para recorrer los planetas y Enter para abrir su ficha. El panel permite ajustar la velocidad, pausar y mostrar las órbitas.">
+            <canvas id="orrery" tabindex="0" role="img" aria-describedby="orreryHint" aria-label="Simulador del sistema solar. Ocho planetas orbitando el Sol, con la zona habitable, el cinturón de asteroides y el cinturón de Kuiper. Usa las flechas para recorrer los planetas y Enter para abrir su ficha. El Sol también abre una ficha al pulsarlo. El panel permite ajustar la velocidad, pausar y mostrar u ocultar órbitas, nombres y regiones.">
               Tu navegador no admite canvas: no es posible mostrar el simulador.
             </canvas>
-            <p class="orrery-hint" id="orreryHint">Haz clic o toca un planeta para abrir su ficha</p>
+            <p class="orrery-hint" id="orreryHint">Haz clic en un planeta o en el Sol para abrir su ficha</p>
           </div>
 
           <aside class="orrery-panel" aria-label="Controles del simulador">
@@ -162,18 +162,25 @@
               <span class="panel-status" id="panelStatus">En vivo</span>
             </div>
 
-            <div class="focus-card" id="focusCard" aria-live="polite">
-              <div class="focus-main">
-                <span class="focus-orb" id="focusOrb" aria-hidden="true"></span>
-                <div class="focus-copy">
-                  <span class="focus-name" id="focusName">Explora los planetas</span>
-                  <span class="focus-type" id="focusType">Toca o señala un planeta</span>
+            <div class="focus-card" id="focusCard">
+              <div class="focus-live" aria-live="polite">
+                <div class="focus-main">
+                  <span class="focus-orb" id="focusOrb" aria-hidden="true"></span>
+                  <div class="focus-copy">
+                    <span class="focus-name" id="focusName">Explora los planetas</span>
+                    <span class="focus-type" id="focusType">Toca o señala un planeta</span>
+                  </div>
+                </div>
+                <div class="focus-stats" id="focusStats">
+                  <div><span>Distancia</span><strong>—</strong></div>
+                  <div><span>Año orbital</span><strong>—</strong></div>
                 </div>
               </div>
-              <div class="focus-stats" id="focusStats">
-                <div><span>Distancia</span><strong>—</strong></div>
-                <div><span>Año orbital</span><strong>—</strong></div>
-              </div>
+              <button class="sun-info-btn" id="sunInfoBtn" type="button">
+                <span class="sun-info-icon" aria-hidden="true">☉</span>
+                <span class="sun-info-copy"><strong>Ficha del Sol</strong><small>Estrella de tipo G</small></span>
+                <svg class="sun-info-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </div>
 
             <div class="control">
@@ -208,10 +215,22 @@
                 <span class="switch-track" aria-hidden="true"></span>
                 <span>Mostrar nombres</span>
               </label>
+              <label class="switch">
+                <input type="checkbox" id="toggleRegions" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Mostrar regiones</span>
+              </label>
+            </div>
+
+            <div class="regions-legend" id="regionsLegend" aria-label="Regiones representadas">
+              <span class="region-item" title="Región donde el agua líquida puede existir en la superficie."><i class="region-dot region-dot-habitable" aria-hidden="true"></i>Zona habitable</span>
+              <span class="region-item" title="Millones de rocas y cuerpos menores entre Marte y Júpiter."><i class="region-dot region-dot-asteroids" aria-hidden="true"></i>Cinturón de asteroides</span>
+              <span class="region-item" title="Cuerpos helados que orbitan más allá de Neptuno."><i class="region-dot region-dot-kuiper" aria-hidden="true"></i>Cinturón de Kuiper</span>
             </div>
 
             <p class="panel-note">
               Tamaños y distancias están comprimidos para que todo quepa en pantalla.
+              Las regiones exteriores también están comprimidas y no a escala.
               La velocidad relativa está adaptada para que los planetas exteriores no parezcan inmóviles.
             </p>
           </aside>
@@ -680,11 +699,11 @@
     </div>
   </footer>
 
-  <!-- ================= MODAL DE PLANETA ================= -->
+  <!-- ================= MODAL DE INFORMACIÓN ================= -->
   <div class="modal" id="planetModal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
-      <button class="modal-close" type="button" data-close aria-label="Cerrar ficha del planeta">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar ficha">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
 
@@ -712,12 +731,12 @@
         <div class="moons" id="modalMoons"></div>
 
         <div class="modal-nav">
-          <button class="modal-arrow" id="prevPlanet" type="button" aria-label="Planeta anterior">
+          <button class="modal-arrow" id="prevPlanet" type="button" aria-label="Cuerpo anterior">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Anterior
           </button>
           <span class="modal-index" id="modalIndex">1 / 8</span>
-          <button class="modal-arrow" id="nextPlanet" type="button" aria-label="Planeta siguiente">
+          <button class="modal-arrow" id="nextPlanet" type="button" aria-label="Cuerpo siguiente">
             Siguiente
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>

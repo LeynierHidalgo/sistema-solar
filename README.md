@@ -25,7 +25,9 @@ Después visita <http://localhost:8000>.
 
 - **Hero animado** con un sistema orbital en CSS, estrellas en canvas y parallax suave.
 - **Simulador orbital interactivo**: órbitas animadas, velocidades ajustables, pausa,
-  etiquetas y fichas al hacer clic. También se puede recorrer con las flechas del teclado.
+  etiquetas, ficha del Sol y regiones destacadas (zona habitable, cinturón de asteroides
+  y cinturón de Kuiper), con un control para mostrarlas u ocultarlas. También se puede
+  recorrer con las flechas del teclado.
 - **Fichas de los ocho planetas** con datos, curiosidades y lunas principales.
 - **Filtros** por tipo de planeta y tarjetas con transiciones.
 - **Comparador de tamaños y distancias** con dos visualizaciones intercambiables.

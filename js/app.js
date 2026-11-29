@@ -5,6 +5,7 @@
   'use strict';
 
   const planets = window.SOLAR.planets;
+  const sun = window.SOLAR.sun;
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -230,7 +231,8 @@
   const modalIndex = $('#modalIndex');
   const modalClose = $('.modal-close');
 
-  let currentPlanet = 0;
+  const modalBodies = [sun, ...planets];
+  let currentBodyIndex = 0;
   let modalIsOpen = false;
   let lastFocusedElement = null;
   const pageShell = [
@@ -239,7 +241,7 @@
     document.querySelector('.site-header')
   ].filter(Boolean);
 
-  function openPlanetModal(index) {
+  function openBodyModal(index) {
     if (!modal) return;
 
     if (!modalIsOpen) {
@@ -251,11 +253,19 @@
       modalIsOpen = true;
     }
 
-    showPlanet(index, false);
+    showBody(index, false);
 
     requestAnimationFrame(() => {
       if (modalClose) modalClose.focus({ preventScroll: true });
     });
+  }
+
+  function openPlanetModal(index) {
+    openBodyModal(index + 1);
+  }
+
+  function openSunModal() {
+    openBodyModal(0);
   }
 
   function closePlanetModal() {
@@ -271,47 +281,64 @@
     }
   }
 
-  function showPlanet(index, animate = true) {
-    if (!modal || !planets.length) return;
+  function showBody(index, animate = true) {
+    if (!modal || !modalBodies.length) return;
 
-    currentPlanet = (index + planets.length) % planets.length;
-    const planet = planets[currentPlanet];
+    currentBodyIndex = (index + modalBodies.length) % modalBodies.length;
+    const body = modalBodies[currentBodyIndex];
+    const isSun = body === sun;
 
     if (modalPlanet) {
-      modalPlanet.className = 'modal-planet' +
-        (planet.bands ? ' banded' : '') +
-        (planet.type === 'rocoso' ? ' rocky' : '') +
-        (planet.id === 'tierra' ? ' earth' : '') +
-        (planet.ring ? ' ringed' : '');
-      modalPlanet.style.setProperty('--c1', planet.colorLight);
-      modalPlanet.style.setProperty('--c2', planet.color);
-      modalPlanet.style.setProperty('--c3', planet.colorDark);
-      modalPlanet.style.setProperty('--glow', planet.glow);
+      modalPlanet.className = 'modal-planet' + (isSun
+        ? ' sun'
+        : (body.bands ? ' banded' : '') +
+          (body.type === 'rocoso' ? ' rocky' : '') +
+          (body.id === 'tierra' ? ' earth' : '') +
+          (body.ring ? ' ringed' : ''));
+      modalPlanet.style.setProperty('--c1', body.colorLight);
+      modalPlanet.style.setProperty('--c2', body.color);
+      modalPlanet.style.setProperty('--c3', body.colorDark);
+      modalPlanet.style.setProperty('--glow', body.glow);
     }
 
     if (modalVisual) {
-      modalVisual.style.setProperty('--glow', planet.glow);
+      modalVisual.style.setProperty('--glow', body.glow);
     }
 
-    if (modalTitle) modalTitle.textContent = planet.name;
+    if (modalTitle) modalTitle.textContent = isSun ? 'Sol' : body.name;
     if (modalKicker) {
-      modalKicker.textContent = `${String(currentPlanet + 1).padStart(2, '0')} / 08 · ${planet.typeLabel}`;
+      modalKicker.textContent = isSun
+        ? 'Estrella central · Sistema solar'
+        : `${String(currentBodyIndex).padStart(2, '0')} / ${String(planets.length).padStart(2, '0')} · ${body.typeLabel}`;
     }
-    if (modalDesc) modalDesc.textContent = planet.description;
-    if (modalType) modalType.textContent = planet.typeLabel;
+    if (modalDesc) modalDesc.textContent = body.description;
+    if (modalType) modalType.textContent = isSun ? 'Estrella de tipo G' : body.typeLabel;
     if (modalDistance) {
-      modalDistance.textContent = `${distanceFormat(planet.distanceMkm)} M km del Sol`;
+      modalDistance.textContent = isSun
+        ? 'Centro del sistema solar'
+        : `${distanceFormat(body.distanceMkm)} M km del Sol`;
     }
-    if (modalIndex) modalIndex.textContent = `${currentPlanet + 1} / ${planets.length}`;
+    if (modalIndex) {
+      modalIndex.textContent = isSun ? 'Sol' : `${currentBodyIndex} / ${planets.length}`;
+    }
 
-    const stats = [
-      ['Distancia media', `${distanceFormat(planet.distanceMkm)} M km`],
-      ['Diámetro', `${intFormat.format(planet.diameterKm)} km`],
-      ['Día (rotación)', planet.rotationLabel],
-      ['Año (órbita)', planet.periodLabel],
-      ['Temperatura', planet.tempLabel],
-      ['Gravedad', `${planet.gravity.toLocaleString('es-ES')} m/s²`]
-    ];
+    const stats = isSun
+      ? [
+          ['Tipo', 'Estrella de tipo G'],
+          ['Diámetro', `${intFormat.format(sun.diameterKm)} km`],
+          ['Rotación', sun.rotationLabel],
+          ['Superficie', sun.surfaceTemp],
+          ['Núcleo', sun.coreTemp],
+          ['Gravedad', `${sun.gravity.toLocaleString('es-ES')} m/s²`]
+        ]
+      : [
+          ['Distancia media', `${distanceFormat(body.distanceMkm)} M km`],
+          ['Diámetro', `${intFormat.format(body.diameterKm)} km`],
+          ['Día (rotación)', body.rotationLabel],
+          ['Año (órbita)', body.periodLabel],
+          ['Temperatura', body.tempLabel],
+          ['Gravedad', `${body.gravity.toLocaleString('es-ES')} m/s²`]
+        ];
 
     if (modalStats) {
       modalStats.innerHTML = stats.map(([label, value]) => (
@@ -319,21 +346,28 @@
       )).join('');
     }
 
-    if (modalFact) modalFact.textContent = planet.fact;
+    if (modalFact) modalFact.textContent = body.fact;
 
     if (modalMoons) {
-      if (!planet.moons) {
+      if (isSun) {
+        const chips = planets.map((planet) => `<span class="moon-chip">${planet.name}</span>`).join('');
+        modalMoons.innerHTML = `
+          <div class="moons-head"><span>Sistema planetario</span><span>${planets.length} planetas</span></div>
+          <div class="moon-chips">${chips}</div>
+          <p class="sun-note">Masa: ${sun.mass} · Edad: ${sun.age}. Concentra el 99,86 % de la masa del sistema solar.</p>
+        `;
+      } else if (!body.moons) {
         modalMoons.innerHTML = `
           <div class="moons-head"><span>Lunas conocidas</span><span>0</span></div>
-          <p class="moons-none">${planet.name} no tiene satélites naturales.</p>
+          <p class="moons-none">${body.name} no tiene satélites naturales.</p>
         `;
       } else {
-        const chips = planet.moonNames.map((moon) => `<span class="moon-chip">${moon}</span>`).join('');
-        const extra = planet.moons > planet.moonNames.length
-          ? `<span class="moon-chip more">+${planet.moons - planet.moonNames.length} más</span>`
+        const chips = body.moonNames.map((moon) => `<span class="moon-chip">${moon}</span>`).join('');
+        const extra = body.moons > body.moonNames.length
+          ? `<span class="moon-chip more">+${body.moons - body.moonNames.length} más</span>`
           : '';
         modalMoons.innerHTML = `
-          <div class="moons-head"><span>Lunas principales</span><span>${intFormat.format(planet.moons)} en total</span></div>
+          <div class="moons-head"><span>Lunas principales</span><span>${intFormat.format(body.moons)} en total</span></div>
           <div class="moon-chips">${chips}${extra}</div>
         `;
       }
@@ -356,6 +390,9 @@
     modal.setAttribute('aria-labelledby', titleId);
   }
 
+  const sunInfoBtn = $('#sunInfoBtn');
+  if (sunInfoBtn) sunInfoBtn.addEventListener('click', openSunModal);
+
   if (modal) {
     $$('[data-close]', modal).forEach((element) => {
       element.addEventListener('click', closePlanetModal);
@@ -370,8 +407,8 @@
 
     const prevButton = $('#prevPlanet');
     const nextButton = $('#nextPlanet');
-    if (prevButton) prevButton.addEventListener('click', () => showPlanet(currentPlanet - 1));
-    if (nextButton) nextButton.addEventListener('click', () => showPlanet(currentPlanet + 1));
+    if (prevButton) prevButton.addEventListener('click', () => showBody(currentBodyIndex - 1));
+    if (nextButton) nextButton.addEventListener('click', () => showBody(currentBodyIndex + 1));
 
     modal.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
@@ -412,6 +449,8 @@
   const resetButton = $('#resetBtn');
   const orbitToggle = $('#toggleOrbits');
   const labelToggle = $('#toggleLabels');
+  const regionsToggle = $('#toggleRegions');
+  const regionsLegend = $('#regionsLegend');
   const focusOrb = $('#focusOrb');
   const focusName = $('#focusName');
   const focusType = $('#focusType');
@@ -466,6 +505,10 @@
       onSelect(index) {
         orrery.setHovered(null);
         openPlanetModal(index);
+      },
+      onSunSelect() {
+        if (hint) hint.classList.add('is-hidden');
+        openSunModal();
       }
     });
 
@@ -502,6 +545,13 @@
 
     if (labelToggle) {
       labelToggle.addEventListener('change', () => orrery.setShowLabels(labelToggle.checked));
+    }
+
+    if (regionsToggle) {
+      regionsToggle.addEventListener('change', () => {
+        orrery.setShowRegions(regionsToggle.checked);
+        if (regionsLegend) regionsLegend.hidden = !regionsToggle.checked;
+      });
     }
   }
 

@@ -6,15 +6,27 @@ window.SOLAR = (() => {
   'use strict';
 
   const sun = {
+    id: 'sol',
     name: 'Sol',
     type: 'Estrella de tipo G',
+    typeLabel: 'Estrella de tipo G',
+    tagline: 'El motor del sistema solar',
+    colorLight: '#fff6d0',
+    color: '#ffc966',
+    colorDark: '#d95a16',
+    glow: '#ffb347',
     diameterKm: 1392700,
     mass: '1,989 × 10³⁰ kg',
     surfaceTemp: '5.500 °C',
     coreTemp: '15 millones °C',
+    tempLabel: '5.500 °C (superficie)',
+    rotationLabel: '25–35 días',
+    gravity: 274,
     age: '4.600 millones de años',
     description:
-      'Una estrella mediana que contiene el 99,86 % de la masa de todo el sistema solar. Cada segundo fusiona 600 millones de toneladas de hidrógeno y sostiene la vida en la Tierra.'
+      'Una estrella mediana que contiene el 99,86 % de la masa de todo el sistema solar. Su gravedad mantiene a los planetas en órbita y su energía hace posible la vida en la Tierra. En su núcleo, la fusión transforma hidrógeno en helio.',
+    fact:
+      'La luz del Sol tarda unos 8 minutos y 20 segundos en llegar a la Tierra. La energía que recibimos hoy se generó en su núcleo mediante fusión nuclear.'
   };
 
   const planets = [

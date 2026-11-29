@@ -31,13 +31,16 @@ window.Orrery = (() => {
       this.speed = 1;
       this.showOrbits = true;
       this.showLabels = true;
+      this.showRegions = true;
 
       this.initialAngles = [0.45, 2.15, 4.2, 1.25, 5.3, 3.5, 0.95, 2.9];
       this.angles = this.initialAngles.slice();
 
       this.positions = [];
       this.belt = [];
+      this.kuiper = [];
       this.hovered = null;
+      this.hoveredSun = false;
       this.keyboardIndex = -1;
       this.lastTime = performance.now();
 
@@ -90,17 +93,27 @@ window.Orrery = (() => {
       this.basePlanet = clamp(Math.min(this.w, this.h) * 0.0145, 3.8, 8);
       this.labelFont = clamp(this.w / 95, 9.5, 11.5);
       this.buildBelt();
+      this.hoveredSun = false;
       this.hideTooltip();
     }
 
     buildBelt() {
-      const count = Math.round(clamp((this.w * this.h) / 4200, 70, 190));
-      this.belt = Array.from({ length: count }, () => ({
+      const asteroidCount = Math.round(clamp((this.w * this.h) / 4200, 70, 190));
+      this.belt = Array.from({ length: asteroidCount }, () => ({
         angle: Math.random() * TAU,
         factor: 0.405 + Math.random() * 0.068,
         size: 0.4 + Math.random() * 1.1,
         alpha: 0.1 + Math.random() * 0.26,
         speed: 0.45 + Math.random() * 0.6
+      }));
+
+      const kuiperCount = Math.round(clamp((this.w * this.h) / 5000, 80, 210));
+      this.kuiper = Array.from({ length: kuiperCount }, () => ({
+        angle: Math.random() * TAU,
+        factor: 0.918 + Math.random() * 0.072,
+        size: 0.35 + Math.random() * 0.95,
+        alpha: 0.08 + Math.random() * 0.22,
+        speed: 0.22 + Math.random() * 0.35
       }));
     }
 
@@ -110,7 +123,8 @@ window.Orrery = (() => {
       this.canvas.addEventListener('click', this.onClick);
       this.canvas.addEventListener('keydown', this.onKeyDown);
       this.canvas.addEventListener('blur', () => {
-        if (this.hovered !== null) {
+        if (this.hovered !== null || this.hoveredSun) {
+          this.hoveredSun = false;
           this.setHovered(null);
           if (this.options.onHover) this.options.onHover(null);
         }
@@ -130,6 +144,9 @@ window.Orrery = (() => {
 
         const beltStep = (dt / 1000) * 0.06 * this.speed;
         for (const rock of this.belt) rock.angle += beltStep * rock.speed;
+
+        const kuiperStep = (dt / 1000) * 0.03 * this.speed;
+        for (const ice of this.kuiper) ice.angle += kuiperStep * ice.speed;
       }
 
       this.computePositions();
@@ -159,8 +176,8 @@ window.Orrery = (() => {
       const ctx = this.ctx;
       ctx.clearRect(0, 0, this.w, this.h);
 
+      if (this.showRegions) this.drawRegions();
       if (this.showOrbits) this.drawOrbits();
-      this.drawBelt();
 
       const active = this.getActiveIndex();
       const order = this.positions
@@ -207,26 +224,65 @@ window.Orrery = (() => {
       });
     }
 
-    drawBelt() {
+    drawRegions() {
       const ctx = this.ctx;
+      const { cx, cy, maxR, tilt } = this;
+
       ctx.save();
 
-      const bandRadius = this.maxR * 0.442;
+      // Zona habitable: una banda alrededor de la órbita terrestre.
+      const habitableInner = maxR * 0.268;
+      const habitableOuter = maxR * 0.346;
       ctx.beginPath();
-      ctx.ellipse(this.cx, this.cy, bandRadius, bandRadius * this.tilt, 0, 0, TAU);
-      ctx.strokeStyle = 'rgba(206, 198, 178, 0.045)';
-      ctx.lineWidth = Math.max(6, this.maxR * 0.04);
+      ctx.ellipse(cx, cy, habitableOuter, habitableOuter * tilt, 0, 0, TAU);
+      ctx.ellipse(cx, cy, habitableInner, habitableInner * tilt, 0, 0, TAU, true);
+      ctx.fillStyle = 'rgba(92, 226, 176, 0.055)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(92, 226, 176, 0.18)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, habitableInner, habitableInner * tilt, 0, 0, TAU);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, habitableOuter, habitableOuter * tilt, 0, 0, TAU);
+      ctx.stroke();
+
+      // Cinturón de asteroides.
+      const asteroidRadius = maxR * 0.442;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, asteroidRadius, asteroidRadius * tilt, 0, 0, TAU);
+      ctx.strokeStyle = 'rgba(206, 198, 178, 0.05)';
+      ctx.lineWidth = Math.max(6, maxR * 0.04);
       ctx.stroke();
 
       for (const rock of this.belt) {
-        const radius = this.maxR * rock.factor;
-        const x = this.cx + Math.cos(rock.angle) * radius;
-        const y = this.cy + Math.sin(rock.angle) * radius * this.tilt;
+        const radius = maxR * rock.factor;
+        const x = cx + Math.cos(rock.angle) * radius;
+        const y = cy + Math.sin(rock.angle) * radius * tilt;
         ctx.fillStyle = `rgba(212, 206, 190, ${rock.alpha})`;
         ctx.beginPath();
         ctx.arc(x, y, rock.size, 0, TAU);
         ctx.fill();
       }
+
+      // Cinturón de Kuiper.
+      const kuiperRadius = maxR * 0.958;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, kuiperRadius, kuiperRadius * tilt, 0, 0, TAU);
+      ctx.strokeStyle = 'rgba(135, 165, 225, 0.055)';
+      ctx.lineWidth = Math.max(7, maxR * 0.05);
+      ctx.stroke();
+
+      for (const ice of this.kuiper) {
+        const radius = maxR * ice.factor;
+        const x = cx + Math.cos(ice.angle) * radius;
+        const y = cy + Math.sin(ice.angle) * radius * tilt;
+        ctx.fillStyle = `rgba(170, 195, 235, ${ice.alpha})`;
+        ctx.beginPath();
+        ctx.arc(x, y, ice.size, 0, TAU);
+        ctx.fill();
+      }
+
       ctx.restore();
     }
 
@@ -276,6 +332,17 @@ window.Orrery = (() => {
       ctx.strokeStyle = 'rgba(255, 222, 170, 0.18)';
       ctx.lineWidth = 0.8;
       ctx.stroke();
+
+      if (this.hoveredSun) {
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.arc(this.cx, this.cy, radius + 8, 0, TAU);
+        ctx.strokeStyle = 'rgba(255, 236, 196, 0.5)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     drawPlanet(index, now, active) {
@@ -433,9 +500,37 @@ window.Orrery = (() => {
       return nearest;
     }
 
+    isSunAt(clientX, clientY) {
+      const rect = this.canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      return Math.hypot(x - this.cx, y - this.cy) <= this.sunRadius + 10;
+    }
+
     onPointerMove(event) {
       if (event.pointerType === 'touch') return;
       const index = this.findPlanetAt(event.clientX, event.clientY);
+      const overSun = index === null && this.isSunAt(event.clientX, event.clientY);
+
+      if (overSun) {
+        if (this.hovered !== null) {
+          this.hovered = null;
+          if (this.options.onHover) this.options.onHover(null);
+        }
+        if (!this.hoveredSun) {
+          this.hoveredSun = true;
+          this.canvas.classList.add('is-hovering');
+          this.showSunTooltip();
+        }
+        return;
+      }
+
+      if (this.hoveredSun) {
+        this.hoveredSun = false;
+        this.canvas.classList.remove('is-hovering');
+        this.hideTooltip();
+      }
+
       if (index === this.hovered) {
         if (index !== null) this.positionTooltip(index);
         return;
@@ -448,6 +543,11 @@ window.Orrery = (() => {
     }
 
     onPointerLeave() {
+      if (this.hoveredSun) {
+        this.hoveredSun = false;
+        this.canvas.classList.remove('is-hovering');
+        this.hideTooltip();
+      }
       if (this.hovered === null) return;
       this.setHovered(null);
       if (this.options.onHover) this.options.onHover(null);
@@ -455,9 +555,18 @@ window.Orrery = (() => {
 
     onClick(event) {
       const index = this.findPlanetAt(event.clientX, event.clientY);
-      if (index === null) return;
-      this.setHovered(index);
-      if (this.options.onSelect) this.options.onSelect(index, this.planets[index]);
+      if (index !== null) {
+        this.setHovered(index);
+        if (this.options.onSelect) this.options.onSelect(index, this.planets[index]);
+        return;
+      }
+
+      if (this.isSunAt(event.clientX, event.clientY)) {
+        this.hoveredSun = false;
+        this.canvas.classList.remove('is-hovering');
+        this.hideTooltip();
+        if (this.options.onSunSelect) this.options.onSunSelect();
+      }
     }
 
     onKeyDown(event) {
@@ -495,6 +604,9 @@ window.Orrery = (() => {
     }
 
     setHovered(index) {
+      if (this.hoveredSun) {
+        this.hoveredSun = false;
+      }
       this.hovered = index;
       this.canvas.classList.toggle('is-hovering', index !== null);
       if (index === null) {
@@ -502,6 +614,19 @@ window.Orrery = (() => {
       } else {
         this.positionTooltip(index);
       }
+    }
+
+    showSunTooltip() {
+      const name = this.tooltip.querySelector('strong');
+      const type = this.tooltip.querySelector('span');
+      if (name) name.textContent = 'Sol';
+      if (type) type.textContent = 'Estrella de tipo G';
+
+      const x = clamp(this.cx, 72, this.w - 72);
+      const y = Math.max(46, this.cy - this.sunRadius - 10);
+      this.tooltip.style.left = x + 'px';
+      this.tooltip.style.top = y + 'px';
+      this.tooltip.classList.add('is-visible');
     }
 
     positionTooltip(index) {
@@ -538,6 +663,10 @@ window.Orrery = (() => {
 
     setShowLabels(show) {
       this.showLabels = Boolean(show);
+    }
+
+    setShowRegions(show) {
+      this.showRegions = Boolean(show);
     }
 
     reset() {
