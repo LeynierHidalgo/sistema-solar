@@ -5,7 +5,12 @@ compilación ni dependencias: está construido con HTML, CSS y JavaScript puros.
 
 ![Vista previa de Cosmos](preview.png)
 
-## Cómo verlo
+## Demo
+
+La web está publicada con GitHub Pages en
+**<https://leynierhidalgo.github.io/sistema-solar/>**.
+
+## Cómo verlo localmente
 
 Abre `index.html` directamente en el navegador o levanta un servidor local:
 
