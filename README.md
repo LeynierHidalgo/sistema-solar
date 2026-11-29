@@ -24,8 +24,9 @@ Después visita <http://localhost:8000>.
 - **Fichas de los ocho planetas** con datos, curiosidades y lunas principales.
 - **Filtros** por tipo de planeta y tarjetas con transiciones.
 - **Comparador de tamaños y distancias** con dos visualizaciones intercambiables.
-- **Línea de tiempo** de misiones espaciales.
-- **Quiz de cinco preguntas** con explicaciones y puntuación.
+- **Exploración espacial ampliada**: seis misiones clave, un índice de misiones
+  secundarias por destino y una sección completa dedicada al **programa Apolo**.
+- **Quiz de seis preguntas** con explicaciones, puntuación y opción de repetir.
 - **Accesibilidad**: navegación por teclado, roles ARIA, foco visible y soporte para
   `prefers-reduced-motion`.
 - Diseño responsive para móvil, tablet y escritorio.

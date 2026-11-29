@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#05060f">
-  <meta name="description" content="Un viaje interactivo por el sistema solar: planetas, lunas, distancias, datos curiosos y un simulador orbital en vivo.">
+  <meta name="description" content="Un viaje interactivo por el sistema solar: planetas, lunas, misiones espaciales, programa Apolo y un simulador orbital en vivo.">
   <title>Cosmos · Un viaje por el sistema solar</title>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffb347'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%239b8cff' stroke-width='2'/%3E%3Ccircle cx='54' cy='18' r='4' fill='%236ea8ff'/%3E%3C/svg%3E">
@@ -49,6 +49,7 @@
         <a href="#planetas">Planetas</a>
         <a href="#escala">Escala</a>
         <a href="#exploracion">Exploración</a>
+        <a href="#apolo">Apolo</a>
         <a href="#quiz">Quiz</a>
         <a class="nav-cta" href="#planetas">Iniciar viaje</a>
       </nav>
@@ -293,45 +294,323 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow"><span class="eyebrow-line"></span> Exploración espacial</p>
-          <h2>Misiones que nos<br><span class="soft">abrieron los ojos</span>.</h2>
+          <h2>Medio siglo de<br><span class="soft">mensajeros robóticos</span>.</h2>
           <p class="section-sub">
-            Durante medio siglo hemos enviado mensajeros robóticos a casi todos los rincones
-            del sistema solar. Estas son algunas de las misiones que cambiaron nuestra mirada.
+            Desde los primeros sobrevuelos hasta los orbitadores que todavía trabajan,
+            hemos enviado naves a casi todos los rincones del sistema solar. Estas son
+            las misiones que más cambiaron lo que sabemos.
           </p>
         </div>
 
-        <div class="timeline">
+        <div class="mission-grid">
           <article class="mission-card reveal" style="--d:0s">
             <div class="mission-top"><span class="mission-year">1977</span><span class="mission-dot" aria-hidden="true"></span></div>
             <p class="mission-kicker">Sondas gemelas</p>
             <h3>Voyager 1 y 2</h3>
-            <p>La gran gira por los gigantes. Voyager 1 cruzó la heliopausa en 2012 y hoy es el objeto humano más lejano.</p>
+            <p class="mission-desc">
+              Aprovecharon una alineación planetaria irrepetible. Voyager 2 visitó los
+              cuatro gigantes; Voyager 1 cruzó la heliopausa en 2012 y es el objeto humano
+              más lejano. Ambas llevan un disco de oro con sonidos e imágenes de la Tierra.
+            </p>
+            <ul class="mission-tags" aria-label="Destinos de la misión">
+              <li>Júpiter</li><li>Saturno</li><li>Urano</li><li>Neptuno</li>
+            </ul>
           </article>
-          <article class="mission-card reveal" style="--d:.06s">
+
+          <article class="mission-card reveal" style="--d:.05s">
+            <div class="mission-top"><span class="mission-year">1989</span><span class="mission-dot" aria-hidden="true"></span></div>
+            <p class="mission-kicker">El primer orbitador de Júpiter</p>
+            <h3>Galileo</h3>
+            <p class="mission-desc">
+              Estudió Júpiter, sus lunas y su campo magnético durante casi ocho años.
+              Encontró indicios de un océano bajo la corteza de Europa, volcanes activos
+              en Ío y lanzó la primera sonda que entró en la atmósfera de un gigante gaseoso.
+            </p>
+            <ul class="mission-tags" aria-label="Destinos de la misión">
+              <li>Júpiter</li><li>Europa</li><li>Ío</li>
+            </ul>
+          </article>
+
+          <article class="mission-card reveal" style="--d:.1s">
             <div class="mission-top"><span class="mission-year">1997</span><span class="mission-dot" aria-hidden="true"></span></div>
-            <p class="mission-kicker">Saturno y Titán</p>
+            <p class="mission-kicker">Saturno, de cerca</p>
             <h3>Cassini-Huygens</h3>
-            <p>Trece años orbitando Saturno. La sonda Huygens aterrizó en Titán en 2005 y reveló un mundo de ríos de metano.</p>
+            <p class="mission-desc">
+              Trece años en órbita a Saturno. La sonda Huygens aterrizó en Titán en 2005
+              y Cassini descubrió géiseres de agua en Encélado. Terminó su misión
+              zambulléndose en Saturno en 2017 para proteger a sus lunas.
+            </p>
+            <ul class="mission-tags" aria-label="Destinos de la misión">
+              <li>Saturno</li><li>Titán</li><li>Encélado</li>
+            </ul>
           </article>
-          <article class="mission-card reveal" style="--d:.12s">
+
+          <article class="mission-card reveal" style="--d:.15s">
             <div class="mission-top"><span class="mission-year">2006</span><span class="mission-dot" aria-hidden="true"></span></div>
             <p class="mission-kicker">Más allá de Neptuno</p>
             <h3>New Horizons</h3>
-            <p>En 2015 sobrevoló Plutón y descubrió montañas de hielo y una atmósfera azul. En 2019 visitó Arrokoth.</p>
+            <p class="mission-desc">
+              El sobrevuelo de Plutón en 2015 reveló montañas de hielo, glaciares de
+              nitrógeno y una atmósfera azul. En 2019 visitó Arrokoth, un objeto del
+              cinturón de Kuiper, en el sobrevuelo más lejano de la historia.
+            </p>
+            <ul class="mission-tags" aria-label="Destinos de la misión">
+              <li>Plutón</li><li>Arrokoth</li><li>Cinturón de Kuiper</li>
+            </ul>
           </article>
-          <article class="mission-card reveal" style="--d:.18s">
-            <div class="mission-top"><span class="mission-year">2021</span><span class="mission-dot" aria-hidden="true"></span></div>
+
+          <article class="mission-card reveal" style="--d:.2s">
+            <div class="mission-top"><span class="mission-year">2020</span><span class="mission-dot" aria-hidden="true"></span></div>
             <p class="mission-kicker">Marte, paso a paso</p>
             <h3>Perseverance</h3>
-            <p>Recoge muestras en el cráter Jezero y desplegó a Ingenuity, el primer helicóptero que voló en otro planeta.</p>
+            <p class="mission-desc">
+              Busca rastros de vida microbiana en el cráter Jezero y recoge muestras para
+              una futura misión de retorno. También desplegó a Ingenuity, el primer
+              helicóptero que voló en otro planeta.
+            </p>
+            <ul class="mission-tags" aria-label="Destinos de la misión">
+              <li>Marte</li><li>Jezero</li><li>Ingenuity</li>
+            </ul>
           </article>
-          <article class="mission-card reveal" style="--d:.24s">
-            <div class="mission-top"><span class="mission-year">2024</span><span class="mission-dot" aria-hidden="true"></span></div>
-            <p class="mission-kicker">Océanos ocultos</p>
-            <h3>Europa Clipper</h3>
-            <p>Viaja hacia Europa, la luna helada de Júpiter, para estudiar el océano que se esconde bajo su corteza.</p>
+
+          <article class="mission-card reveal" style="--d:.25s">
+            <div class="mission-top"><span class="mission-year">2018</span><span class="mission-dot" aria-hidden="true"></span></div>
+            <p class="mission-kicker">La misión más cercana al Sol</p>
+            <h3>Parker Solar Probe</h3>
+            <p class="mission-desc">
+              Se ha acercado más al Sol que ninguna otra nave y ha atravesado su corona,
+              donde las temperaturas alcanzan millones de grados. En diciembre de 2024
+              pasó a 6,1 millones de km de la superficie y batió su propio récord de velocidad.
+            </p>
+            <ul class="mission-tags" aria-label="Destinos de la misión">
+              <li>Sol</li><li>Corona</li><li>Viento solar</li>
+            </ul>
           </article>
         </div>
+
+        <div class="mission-index reveal" style="--d:.08s">
+          <div class="mission-index-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> El resto del mapa</p>
+              <h3>Misiones que también<br><span class="soft">hicieron historia</span>.</h3>
+            </div>
+            <p>
+              No todas ocupan los titulares, pero muchas fueron esenciales para completar
+              el mapa del sistema solar. Estas son las que conviene tener presentes.
+            </p>
+          </div>
+
+          <div class="mission-index-grid">
+            <article class="index-card">
+              <div class="index-card-head"><span class="index-num">01</span><h4>El Sol</h4></div>
+              <ul>
+                <li><strong>Solar Orbiter</strong><span>2020 · Estudia los polos y la actividad magnética del Sol.</span></li>
+                <li><strong>SOHO</strong><span>1995 · Observatorio solar que vigila erupciones y viento solar.</span></li>
+                <li><strong>Ulysses</strong><span>1990 · Primera nave en orbitar los polos del Sol.</span></li>
+              </ul>
+              <p class="index-also">También: Parker Solar Probe, detallada arriba.</p>
+            </article>
+
+            <article class="index-card">
+              <div class="index-card-head"><span class="index-num">02</span><h4>Mercurio y Venus</h4></div>
+              <ul>
+                <li><strong>Mariner 10</strong><span>1974 · Primer sobrevuelo de Mercurio y primera asistencia gravitatoria.</span></li>
+                <li><strong>Venera 7</strong><span>1970 · Primer aterrizaje suave en otro planeta: Venus.</span></li>
+                <li><strong>Magellan</strong><span>1989 · Cartografió Venus con radar.</span></li>
+                <li><strong>MESSENGER</strong><span>2004 · Primer orbitador de Mercurio.</span></li>
+              </ul>
+              <p class="index-also">También: BepiColombo, Venus Express, Akatsuki y Mariner 2.</p>
+            </article>
+
+            <article class="index-card">
+              <div class="index-card-head"><span class="index-num">03</span><h4>Marte</h4></div>
+              <ul>
+                <li><strong>Mariner 4</strong><span>1964 · Primeras imágenes cercanas de Marte.</span></li>
+                <li><strong>Viking 1 y 2</strong><span>1976 · Primeros aterrizajes exitosos y experimentos para detectar vida.</span></li>
+                <li><strong>Pathfinder</strong><span>1997 · Primer rover en Marte: Sojourner.</span></li>
+                <li><strong>Curiosity</strong><span>2012 · Confirmó que Gale tuvo condiciones habitables.</span></li>
+              </ul>
+              <p class="index-also">También: Spirit, Opportunity, InSight, MAVEN, Mars Express, Tianwen-1 y Hope.</p>
+            </article>
+
+            <article class="index-card">
+              <div class="index-card-head"><span class="index-num">04</span><h4>Júpiter y Saturno</h4></div>
+              <ul>
+                <li><strong>Pioneer 10 y 11</strong><span>1972–73 · Primeros sobrevuelos de Júpiter y Saturno.</span></li>
+                <li><strong>Juno</strong><span>2011 · Interior, magnetismo y auroras de Júpiter.</span></li>
+                <li><strong>JUICE</strong><span>2023 · Misión europea a las lunas heladas de Júpiter.</span></li>
+                <li><strong>Europa Clipper</strong><span>2024 · En camino a Europa para estudiar su océano oculto.</span></li>
+              </ul>
+              <p class="index-also">También: Voyager, Galileo, Cassini-Huygens y New Horizons, detalladas arriba.</p>
+            </article>
+
+            <article class="index-card">
+              <div class="index-card-head"><span class="index-num">05</span><h4>Urano, Neptuno y el cinturón de Kuiper</h4></div>
+              <ul>
+                <li><strong>Voyager 2</strong><span>1986–89 · Único sobrevuelo de Urano y Neptuno.</span></li>
+                <li><strong>New Horizons</strong><span>2015–19 · Plutón y Arrokoth, en el cinturón de Kuiper.</span></li>
+              </ul>
+              <p class="index-also">No ha vuelto ninguna nave dedicada a Urano o Neptuno: son los grandes destinos pendientes del sistema solar.</p>
+            </article>
+
+            <article class="index-card">
+              <div class="index-card-head"><span class="index-num">06</span><h4>Asteroides y cometas</h4></div>
+              <ul>
+                <li><strong>Rosetta y Philae</strong><span>2004 · Primer aterrizaje en un cometa: 67P, en 2014.</span></li>
+                <li><strong>Hayabusa2</strong><span>2014 · Trajo muestras del asteroide Ryugu en 2020.</span></li>
+                <li><strong>OSIRIS-REx</strong><span>2016 · Trajo muestras de Bennu en 2023.</span></li>
+                <li><strong>DART</strong><span>2021 · Primera prueba de desviación de un asteroide, en 2022.</span></li>
+              </ul>
+              <p class="index-also">También: Dawn, Stardust, Deep Impact, Lucy y Psyche.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APOLO ================= -->
+    <section class="section apollo-section" id="apolo">
+      <div class="container">
+        <div class="apollo-shell reveal">
+          <div class="apollo-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Programa Apolo · 1961–1972</p>
+            <h2>La humanidad<br><span class="soft">llegó a la Luna</span>.</h2>
+            <p class="apollo-intro">
+              Entre 1968 y 1972, nueve misiones tripuladas viajaron a la Luna y seis
+              alunizaron. Doce personas caminaron sobre su superficie: la primera vez
+              que un ser humano pisó otro mundo. Apolo fue una proeza de ingeniería,
+              ciencia y coordinación que sigue marcando el rumbo de la exploración espacial.
+            </p>
+
+            <dl class="apollo-stats">
+              <div><dt>alunizajes</dt><dd>6</dd></div>
+              <div><dt>personas en la Luna</dt><dd>12</dd></div>
+              <div><dt>muestras lunares</dt><dd>382 kg</dd></div>
+              <div><dt>viajaron a la Luna</dt><dd>24</dd></div>
+            </dl>
+
+            <blockquote class="apollo-quote">
+              <p>«Un pequeño paso para el hombre, un gran salto para la humanidad.»</p>
+              <cite>Neil Armstrong · Apolo 11 · 20 de julio de 1969</cite>
+            </blockquote>
+          </div>
+
+          <div class="apollo-visual" aria-hidden="true">
+            <div class="apollo-visual-head">
+              <span class="apollo-chip">Apolo 11</span>
+              <span class="apollo-date">20.07.1969</span>
+            </div>
+            <span class="apollo-earth"></span>
+            <div class="apollo-moon">
+              <span class="apollo-crater crater-1"></span>
+              <span class="apollo-crater crater-2"></span>
+              <span class="apollo-crater crater-3"></span>
+              <span class="apollo-crater crater-4"></span>
+              <span class="apollo-crater crater-5"></span>
+            </div>
+            <span class="apollo-lm-shadow"></span>
+            <svg class="apollo-lm" viewBox="0 0 160 190" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="lmGold" x1="40" y1="100" x2="120" y2="150" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#e0bf72"/><stop offset=".45" stop-color="#a67a35"/><stop offset="1" stop-color="#5b421f"/>
+                </linearGradient>
+                <linearGradient id="lmBody" x1="60" y1="50" x2="105" y2="95" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#dedacf"/><stop offset="1" stop-color="#8b877c"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="85" cy="178" rx="58" ry="6" fill="#000" fill-opacity=".35"/>
+              <path d="M48 132 27 170M116 132l21 38" stroke="#c9c4b7" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 172h20M118 172h20" stroke="#c9c4b7" stroke-width="4" stroke-linecap="round"/>
+              <path d="M46 100h72l13 34H33l13-34Z" fill="url(#lmGold)" stroke="#4b3a20" stroke-width="2"/>
+              <path d="M52 108h60v8H52zM56 120h52v7H56z" fill="#000" fill-opacity=".22"/>
+              <path d="M57 91V57c0-7 6-13 13-13h22c7 0 13 6 13 13v34H57Z" fill="url(#lmBody)" stroke="#5c584f" stroke-width="2"/>
+              <path d="M64 58h32v9H64z" fill="#b8b3a6"/>
+              <rect x="65" y="73" width="10" height="9" rx="2" fill="#111923" stroke="#7e7a70"/>
+              <rect x="81" y="73" width="10" height="9" rx="2" fill="#111923" stroke="#7e7a70"/>
+              <path d="M84 44V24M77 24h14" stroke="#d3cec1" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="84" cy="20" r="3" fill="#e7e1d4"/>
+              <path d="M76 91v39M86 91v39M76 99h10M76 109h10M76 119h10" stroke="#d7d2c5" stroke-width="1.5"/>
+              <path d="M72 134h16l-8 10-8-10Z" fill="#393225"/>
+              <path d="M38 100 32 91M108 100l6-9" stroke="#c9c4b7" stroke-width="2"/>
+            </svg>
+            <p class="apollo-caption">Mar de la Tranquilidad · Luna</p>
+          </div>
+        </div>
+
+        <div class="apollo-missions reveal" style="--d:.06s">
+          <article class="apollo-mission">
+            <div class="apollo-mission-top"><span>08</span><span>Dic. 1968</span></div>
+            <h3>Apolo 8</h3>
+            <p>Primera misión tripulada en orbitar la Luna. La foto <em>Earthrise</em>, tomada por William Anders, mostró la Tierra como un pequeño mundo azul y cambió nuestra forma de vernos.</p>
+          </article>
+          <article class="apollo-mission">
+            <div class="apollo-mission-top"><span>11</span><span>Jul. 1969</span></div>
+            <h3>Apolo 11</h3>
+            <p>Neil Armstrong y Buzz Aldrin alunizaron en el Mar de la Tranquilidad mientras Michael Collins los esperaba en órbita. Armstrong fue la primera persona en caminar sobre la Luna.</p>
+          </article>
+          <article class="apollo-mission">
+            <div class="apollo-mission-top"><span>13</span><span>Abr. 1970</span></div>
+            <h3>Apolo 13</h3>
+            <p>Una explosión en un tanque de oxígeno obligó a cancelar el alunizaje. La tripulación rodeó la Luna y regresó sana y salva: un ejemplo de ingenio y control de misión.</p>
+          </article>
+          <article class="apollo-mission">
+            <div class="apollo-mission-top"><span>17</span><span>Dic. 1972</span></div>
+            <h3>Apolo 17</h3>
+            <p>Gene Cernan y el geólogo Harrison Schmitt exploraron el valle de Taurus-Littrow. Fue la última misión tripulada a la Luna del siglo XX y estableció un récord de permanencia en la superficie.</p>
+          </article>
+        </div>
+
+        <p class="apollo-all-missions reveal">
+          <strong>También completaron el programa:</strong> Apolo 7, 9 y 10 ensayaron la nave y el módulo lunar en órbita;
+          Apolo 12, 14 y 16 ampliaron la exploración científica; Apolo 15 estrenó el rover lunar.
+        </p>
+
+        <div class="apollo-facts reveal" style="--d:.08s">
+          <article class="apollo-fact">
+            <span class="apollo-fact-label">El cohete</span>
+            <strong>Saturn V</strong>
+            <p>110 metros de altura y cinco motores F-1 en su primera etapa. Fue el cohete más potente de su época.</p>
+          </article>
+          <article class="apollo-fact">
+            <span class="apollo-fact-label">El descenso</span>
+            <strong>Módulo lunar</strong>
+            <p>Dos astronautas bajaban a la superficie mientras el tercero esperaba en órbita. Tenía etapas de descenso y ascenso.</p>
+          </article>
+          <article class="apollo-fact">
+            <span class="apollo-fact-label">El regreso</span>
+            <strong>40.000 km/h</strong>
+            <p>La cápsula reentraba en la atmósfera a gran velocidad. Un escudo térmico protegía a la tripulación del calor extremo.</p>
+          </article>
+        </div>
+
+        <div class="apollo-legacy reveal" style="--d:.1s">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Huella</p>
+            <h3>Lo que nos dejó Apolo</h3>
+            <p>
+              El programa no terminó cuando regresó la última tripulación. Sus muestras,
+              su tecnología y su impacto cultural siguen presentes en la ciencia y en
+              la forma en que imaginamos el futuro.
+            </p>
+          </div>
+          <ul class="apollo-legacy-list">
+            <li><strong>Ciencia</strong><span>Las rocas lunares respaldaron la idea de que la Luna se formó tras el impacto de un gran cuerpo contra la Tierra.</span></li>
+            <li><strong>Ingeniería</strong><span>Impulsó avances en materiales, navegación, computación y gestión de proyectos que luego pasaron a la vida cotidiana.</span></li>
+            <li><strong>Inspiración</strong><span>El programa Artemis busca volver a la Luna y preparar la exploración de Marte. Apolo sigue siendo su referencia.</span></li>
+          </ul>
+        </div>
+
+        <p class="apollo-robotic reveal">
+          <strong>La Luna antes y después de Apolo:</strong> Luna 3 mostró su cara oculta en 1959,
+          las Surveyor prepararon los alunizajes y hoy Chang'e 4 explora la cara oculta y
+          Chandrayaan-3 estudia la región del polo sur.
+        </p>
+
+        <p class="apollo-memory reveal">
+          Apolo 1 nunca llegó a volar: Virgil Grissom, Edward White y Roger Chaffee murieron en un
+          incendio durante una prueba en 1967. Su sacrificio obligó a rediseñar la nave y está
+          presente en cada misión que vino después.
+        </p>
       </div>
     </section>
 
@@ -342,14 +621,14 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> Pon a prueba tu brújula</p>
           <h2>¿Cuánto sabes del<br><span class="soft">sistema solar</span>?</h2>
           <p class="section-sub">
-            Cinco preguntas, cuatro opciones y cero gravedad. Sin prisa:
+            Seis preguntas, cuatro opciones y cero gravedad. Sin prisa:
             cada respuesta viene con su explicación.
           </p>
         </div>
 
         <div class="quiz-card reveal" style="--d:.08s">
           <div class="quiz-top">
-            <span class="quiz-counter" id="quizCounter">Pregunta 1 de 5</span>
+            <span class="quiz-counter" id="quizCounter">Pregunta 1 de 6</span>
             <span class="quiz-score" id="quizScore">0 aciertos</span>
           </div>
           <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
@@ -381,6 +660,7 @@
         <a href="#planetas">Los ocho planetas</a>
         <a href="#escala">Tamaños y distancias</a>
         <a href="#exploracion">Misiones espaciales</a>
+        <a href="#apolo">Programa Apolo</a>
       </div>
 
       <div class="footer-col">

@@ -538,6 +538,12 @@
       options: ['Urano', 'Neptuno', 'Venus', 'Mercurio'],
       answer: 0,
       explanation: 'El eje de Urano está inclinado unos 98°, probablemente por una colisión antigua. Sus estaciones duran 21 años.'
+    },
+    {
+      question: '¿Cuántas personas han caminado sobre la Luna?',
+      options: ['Seis', 'Doce', 'Veinticuatro', 'Ninguna'],
+      answer: 1,
+      explanation: 'Doce astronautas caminaron sobre la Luna en las seis misiones Apolo que alunizaron entre 1969 y 1972.'
     }
   ];
 
@@ -602,13 +608,13 @@
     let message = 'El espacio es enorme y siempre hay algo nuevo que descubrir. Vuelve a intentarlo.';
     if (quizScoreValue === QUIZ.length) {
       title = '¡Impecable, astrónomo!';
-      message = 'Cinco de cinco. Tienes un mapa mental del sistema solar digno de una sonda interplanetaria.';
-    } else if (quizScoreValue === 4) {
+      message = 'Seis de seis. Tienes un mapa mental del sistema solar digno de una sonda interplanetaria.';
+    } else if (quizScoreValue === QUIZ.length - 1) {
       title = 'Muy cerca de las estrellas';
-      message = 'Cuatro de cinco. Dominas el vecindario cósmico; solo se te escapó un detalle.';
-    } else if (quizScoreValue === 3) {
+      message = 'Cinco de seis. Dominas el vecindario cósmico; solo se te escapó un detalle.';
+    } else if (quizScoreValue >= Math.ceil(QUIZ.length * 0.6)) {
       title = 'Buen viaje orbital';
-      message = 'Tres de cinco. Ya reconoces a los vecinos más ilustres del sistema solar.';
+      message = 'Cuatro de seis. Ya reconoces a los vecinos más ilustres del sistema solar.';
     } else if (quizScoreValue >= 1) {
       title = 'Cada órbita enseña algo';
       message = 'Has empezado el viaje. Explora las fichas y vuelve a intentarlo: los planetas guardan más secretos.';
